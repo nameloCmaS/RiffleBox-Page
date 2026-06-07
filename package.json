@@ -1,0 +1,21 @@
+{
+  "name": "rifflebox-page",
+  "version": "0.0.1",
+  "private": true,
+  "description": "RiffleBox Page browser extension",
+  "author": "Sam Coleman",
+  "license": "MIT",
+  "type": "commonjs",
+  "scripts": {
+    "lint": "eslint --max-warnings=0 .",
+    "test:manifest": "python3 -m json.tool manifest.json > /dev/null",
+    "test": "playwright test",
+    "test:e2e": "playwright test",
+    "check": "npm run lint && npm run test:manifest && npm test"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.4",
+    "@playwright/test": "^1.60.0",
+    "eslint": "^9.39.4"
+  }
+}

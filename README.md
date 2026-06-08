@@ -46,6 +46,8 @@ npm run test:e2e
 
 Use the commands below before opening a change.
 
+Commit messages must follow [Conventional Commits 1.0.0](https://www.conventionalcommits.org/en/v1.0.0/). Use the form `type(scope): description`, for example `fix(selector): preserve multiple preview results` or `docs: update loading notes`.
+
 Install requirements:
 
 ```sh

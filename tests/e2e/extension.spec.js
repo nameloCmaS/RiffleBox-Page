@@ -170,6 +170,19 @@ test.describe("RiffleBox Page extension", () => {
         await expect(page.locator("#rifflebox-page-app pre")).toContainText("Aurora Desk Lamp");
         await expect(page.locator('#rifflebox-page-app input[name="css"]')).toHaveValue("h1");
 
+        await page.locator('#rifflebox-page-app input[name="css"]').fill("article.catalog-entry > .choice-items-wrapper > .choice-element");
+        await page.locator('#rifflebox-page-app button[data-action="preview-form-data"]').click();
+        await expect(page.locator("#rifflebox-page-app .rbp-status")).toContainText("Warning: 2 matches found");
+        await expect(page.locator("#rifflebox-page-app pre")).toContainText('"Title": "Slate"');
+        await expect(page.locator("#rifflebox-page-app pre")).not.toContainText("Copper Blue");
+
+        await page.locator('#rifflebox-page-app input[name="multiple"]').check();
+        await page.locator('#rifflebox-page-app button[data-action="preview-form-data"]').click();
+        await expect(page.locator("#rifflebox-page-app .rbp-status")).not.toContainText("Warning");
+        await expect(page.locator("#rifflebox-page-app pre")).toContainText('"Slate"');
+        await expect(page.locator("#rifflebox-page-app pre")).toContainText('"Copper Blue"');
+
+        await page.locator('#rifflebox-page-app input[name="multiple"]').uncheck();
         await page.locator('#rifflebox-page-app input[name="css"]').fill("div[");
         await page.locator('#rifflebox-page-app button[data-action="preview-form-data"]').click();
         await expect(page.locator("#rifflebox-page-app .rbp-status")).toContainText("Invalid CSS selector");

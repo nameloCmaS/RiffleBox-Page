@@ -905,8 +905,7 @@
 
     function isInternalName(value) {
         value = String(value || "").toLowerCase();
-        var legacyPrefix = "selector" + "lib-";
-        return value.indexOf("rifflebox-page-") === 0 || value.indexOf("rbp-") === 0 || value.indexOf(legacyPrefix) === 0;
+        return value.indexOf("rifflebox-page-") === 0 || value.indexOf("rbp-") === 0;
     }
 
     function isStableId(value) {

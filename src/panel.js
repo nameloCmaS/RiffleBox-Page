@@ -1423,8 +1423,8 @@
     function fallbackCssSelector(element) {
         var parts = [];
         var current = element;
-            var part = current.tagName.toLowerCase();
         while (current && current.nodeType === Node.ELEMENT_NODE && current !== document.documentElement) {
+            var part = elementTag(current);
             if (current.id) {
                 parts.unshift(part + "#" + cssEscape(current.id));
                 break;

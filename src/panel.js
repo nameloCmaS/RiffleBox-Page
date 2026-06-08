@@ -1322,7 +1322,8 @@
         });
 
         var fallback = fallbackCssSelector(element);
-        var fallbackCandidate = candidateFromSelector(fallback, element, { multiple: false }, specificityOfSelector(fallback), fallback.split(">").length, true, false);
+        // TODO: Make a usesNth helper; or fallbackCssSelector function return signature to match pathFromAnchor
+        var fallbackCandidate = candidateFromSelector(fallback, element, { multiple: false }, specificityOfSelector(fallback), fallback.split(">").length, fallback.indexOf("nth-of-type") !== -1, false);
         if (fallbackCandidate) {
             candidates.push(fallbackCandidate);
         }

@@ -947,18 +947,26 @@
     function stableAttributeSelectors(element) {
         var selectors = [];
         var exactNames = [
-            "data-testid",
-            "data-test",
-            "data-test-id",
+            // intentional test markers
             "data-cy",
+            "data-test",
+            "data-testid",
+            "data-test-id",
+            "data-qa",
+            // forms
+            "name",
+            "type",
+            // accessibility markers
+            "aria-label",
+            "aria-labelledby",
+            "role",
+            // TODO: Make startswith data-* a semi-stable attribute
+            // presence of data-* can be a reasonable marker
             "data-name",
             "data-product",
             "data-product-id",
             "data-section",
             "data-swatch",
-            "aria-label",
-            "name",
-            "role"
         ];
 
         exactNames.forEach(function(name) {

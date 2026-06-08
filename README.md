@@ -4,7 +4,7 @@ RiffleBox Page is a browser extension for building reusable page extraction prof
 
 ## Inspiration
 
-RiffleBox Page is inspired by [ScrapeHero's Web Scraper Chrome Extension](https://github.com/scrapehero/web-scraper-chrome-extension).
+RiffleBox Page is inspired by [ScrapeHero's Web Scraper Chrome Extension](https://chromewebstore.google.com/detail/selectorlib/llgknofgmghejanicfcjdibnhpofaefd).
 
 ## Repository Layout
 

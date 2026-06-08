@@ -837,7 +837,7 @@
             }
         }
         return elements.filter(function(element) {
-            return element && element.nodeType === 1 && !isInsidePanel(element);
+            return element && element.nodeType === Node.ELEMENT_NODE && !isInsidePanel(element);
         });
     }
 
@@ -888,7 +888,7 @@
     }
 
     function getCssSelectorForElement(element, options) {
-        if (!element || element.nodeType !== 1) {
+        if (!element || element.nodeType !== Node.ELEMENT_NODE) {
             return "";
         }
         options = options || {};
@@ -1423,8 +1423,8 @@
     function fallbackCssSelector(element) {
         var parts = [];
         var current = element;
-        while (current && current.nodeType === 1 && current !== document.documentElement) {
             var part = current.tagName.toLowerCase();
+        while (current && current.nodeType === Node.ELEMENT_NODE && current !== document.documentElement) {
             if (current.id) {
                 parts.unshift(part + "#" + cssEscape(current.id));
                 break;
@@ -1498,7 +1498,7 @@
     }
 
     function setPickerHovered(element, keepPath) {
-        if (!element || element.nodeType !== 1 || isInsidePanel(element)) {
+        if (!element || element.nodeType !== Node.ELEMENT_NODE || isInsidePanel(element)) {
             return false;
         }
         if (picker.hovered && picker.hovered !== element) {
@@ -1568,7 +1568,7 @@
     function tunePickerSelection(key) {
         var current = picker.hovered;
         var next = null;
-        if (!current || current.nodeType !== 1) {
+        if (!current || current.nodeType !== Node.ELEMENT_NODE) {
             return false;
         }
 
@@ -1600,7 +1600,7 @@
     }
 
     function fillSelectorFormFromElement(form, element) {
-        if (!form || !element || element.nodeType !== 1) {
+        if (!form || !element || element.nodeType !== Node.ELEMENT_NODE) {
             return "";
         }
         var optionDetails = cssSelectorOptionDetails(element, {
@@ -1616,7 +1616,7 @@
     }
 
     function savePickerSelection(element) {
-        var selectedElement = element && element.nodeType === 1 ? element : picker.hovered;
+        var selectedElement = element && element.nodeType === Node.ELEMENT_NODE ? element : picker.hovered;
         var form = document.querySelector("#" + appId + ' form[data-form="selector"]');
         var selector = fillSelectorFormFromElement(form, selectedElement);
         stopPicker();

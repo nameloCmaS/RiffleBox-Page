@@ -919,6 +919,7 @@
         return /[a-z]/i.test(value);
     }
 
+    // TODO: Interrogate this function more
     function isStableClass(value) {
         value = String(value || "");
         if (!value || isInternalName(value)) {
@@ -937,9 +938,11 @@
             return false;
         }
         var digits = (value.match(/\d/g) || []).length;
+        // TODO: Determine what 0.35 is
         if (digits > 0 && digits / value.length > 0.35) {
             return false;
         }
+        // TODO: Hyphen may be ok also, maybe 2-3 max
         return /[a-z]/i.test(value);
     }
 
@@ -1607,6 +1610,7 @@
         return document.querySelector("#" + appId + ' form[data-form="selector"]');
     }
 
+    // TODO: Selector algorithm needs work.
     function fillSelectorFormFromElement(form, element) {
         if (!form || !element || element.nodeType !== Node.ELEMENT_NODE) {
             return "";

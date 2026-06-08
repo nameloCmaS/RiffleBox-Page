@@ -1767,9 +1767,22 @@
         if (!validateSelectorForUse(selector)) {
             return;
         }
+        var matchCount = previewMatchCount(selector);
         state.lastData = getDataOfSelectors({ preview: selector }, document);
-        setStatus("Data preview collected.");
+        if (!selector.multiple && matchCount > 1) {
+            setStatus("Data preview collected. Warning: " + matchCount + " matches found; enable Multiple to preview all matches.");
+        } else {
+            setStatus("Data preview collected.");
+        }
         render();
+    }
+
+    function previewMatchCount(selector) {
+        if (selector.sourceType === "json" || selector.sourceType === "jsonld") {
+            var values = extractJsonSelector(Object.assign({}, selector, { multiple: true }), document);
+            return Array.isArray(values) ? values.length : (values === undefined ? 0 : 1);
+        }
+        return findElements(selector, document).length;
     }
 
     function decodeHtmlEntities(value) {
